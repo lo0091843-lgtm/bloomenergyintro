@@ -491,7 +491,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
     // 10. Load user-provided GLB and slice cleanly into Left & Right Split Housing Halves
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
-      '/models/bloomenergy_machine_3d_model.glb',
+      `${import.meta.env.BASE_URL}models/bloomenergy_machine_3d_model.glb`,
       (gltf) => {
         if (isDisposed) return;
         const rawScene = gltf.scene;
