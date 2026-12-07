@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { PageId } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { AboutCreditsSection } from './components/AboutCreditsSection';
 import { WhitepaperModal } from './components/WhitepaperModal';
 import { ConsultationModal } from './components/ConsultationModal';
 import { HomePage } from './pages/HomePage';
@@ -55,6 +56,13 @@ export default function App() {
     setIsConsultationOpen(true);
   };
 
+  const scrollToCredits = () => {
+    const el = document.getElementById('credits');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const selectedWhitepaper = WHITEPAPERS.find((w) => w.id === selectedWhitepaperId) || null;
 
   return (
@@ -64,6 +72,7 @@ export default function App() {
         currentPage={currentPage}
         onNavigate={navigateTo}
         onOpenConsultation={() => setIsConsultationOpen(true)}
+        onScrollToCredits={scrollToCredits}
       />
 
       {/* Main Content Area with Smooth Page Transitions */}
@@ -179,6 +188,9 @@ export default function App() {
         initialIndustry={consultationPrefill.industry}
         initialCapacity={consultationPrefill.capacity}
       />
+
+      {/* About & Credits Section */}
+      <AboutCreditsSection />
 
       {/* Footer */}
       <Footer

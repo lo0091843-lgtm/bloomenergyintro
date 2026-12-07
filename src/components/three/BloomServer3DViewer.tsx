@@ -770,11 +770,11 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
           <div className="text-[10px] sm:text-[11px] font-bold tracking-wider text-[#00E5FF]">
             SOFC 모듈 · 3D 분해 단면 일러스트
           </div>
-          <div className="text-[11px] sm:text-xs font-semibold mt-0.5 text-slate-200">
+          <div className="text-[11px] sm:text-xs font-semibold mt-0.5 text-slate-100">
             세라믹 연료전지 스택 · 이온 이동 및 DC 출력
           </div>
           {loadState.status === 'loading' && (
-            <div className="text-[10px] mt-1 font-mono tabular-nums text-slate-400">
+            <div className="text-[10px] mt-1 font-mono tabular-nums text-slate-200">
               외장 3D 에셋 불러오는 중 ({loadState.progress}%)
             </div>
           )}
@@ -783,14 +783,14 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
 
       {/* Top-Right Compact Telemetry Strip */}
       <div className="hidden sm:flex absolute top-4 right-4 items-center gap-3 pointer-events-none">
-        <div className="px-3 py-1.5 rounded-lg border flex items-center gap-3 text-[11px] font-mono tabular-nums bg-[#0B0F14]/90 border-white/15 text-slate-300">
+        <div className="px-3 py-1.5 rounded-lg border flex items-center gap-3 text-[11px] font-mono tabular-nums bg-[#0B0F14]/90 border-white/15 text-slate-100">
           <div>
-            <span className="text-slate-400">반응 온도 </span>
+            <span className="text-slate-200">반응 온도 </span>
             <span className="text-white font-bold">800°C</span>
           </div>
-          <span className="opacity-25">|</span>
+          <span className="opacity-40">|</span>
           <div>
-            <span className="text-slate-400">발전 효율 </span>
+            <span className="text-slate-200">발전 효율 </span>
             <span className="text-[#8CC63F] font-bold">60%+</span>
           </div>
         </div>
@@ -798,14 +798,14 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
 
       {/* Side Minimal Data Legend (Bottom-Left & Bottom-Right corners, clear of center & dock) */}
       <div className="hidden md:flex absolute bottom-16 left-4 items-center gap-2 pointer-events-none">
-        <div className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-2 bg-[#0B0F14]/90 border-cyan-400/25 text-slate-200">
+        <div className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-2 bg-[#0B0F14]/90 border-cyan-400/25 text-slate-100">
           <span className="w-2.5 h-2.5 rounded-xs bg-[#00E5FF] shrink-0" />
           <span className="font-semibold">산소 이온(O²⁻) 세라믹 층 투과</span>
         </div>
       </div>
 
       <div className="hidden md:flex absolute bottom-16 right-4 items-center gap-2 pointer-events-none">
-        <div className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-2 bg-[#0B0F14]/90 border-amber-400/30 text-slate-200">
+        <div className="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-2 bg-[#0B0F14]/90 border-amber-400/30 text-slate-100">
           <span className="w-2.5 h-2.5 rounded-xs bg-[#F59E0B] shrink-0" />
           <span className="font-semibold">청정 전력(DC) 외부 회로 출력</span>
         </div>
@@ -816,7 +816,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
         <button
           type="button"
           onClick={() => setDockCollapsed((v) => !v)}
-          className="mb-1.5 px-3 py-1 rounded-md text-[11px] font-semibold border transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap bg-[#0B0F14]/95 border-white/15 text-slate-200 hover:text-white"
+          className="mb-1.5 px-3 py-1 rounded-md text-[11px] font-semibold border transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap bg-[#0B0F14]/95 border-white/20 text-slate-100 hover:text-white"
         >
           {dockCollapsed ? (
             <>
@@ -832,7 +832,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
         </button>
 
         {!dockCollapsed && (
-          <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl border shadow-lg bg-[#0B0F14]/95 border-white/15 text-slate-200">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl border shadow-lg bg-[#0B0F14]/95 border-white/20 text-slate-100">
             {/* Exploded View Quick Toggle + Range Slider */}
             <div className="flex items-center gap-2 pr-1">
               <button
@@ -841,7 +841,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
                 className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer ${
                   isExploded
                     ? 'bg-[#00E5FF] text-[#0B0F14]'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/15'
+                    : 'bg-white/10 text-slate-100 hover:bg-white/15'
                 }`}
               >
                 <Layers className="w-3 h-3" />
@@ -862,7 +862,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
               </label>
             </div>
 
-            <div className="h-4 w-px mx-0.5 bg-white/15" aria-hidden="true" />
+            <div className="h-4 w-px mx-0.5 bg-white/20" aria-hidden="true" />
 
             {/* Camera Angle Presets */}
             <div className="flex flex-wrap items-center justify-center gap-1">
@@ -876,7 +876,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
                     className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       isSelected
                         ? 'bg-[#8CC63F] text-[#0B0F14]'
-                        : 'hover:bg-white/10 text-slate-300'
+                        : 'hover:bg-white/10 text-slate-100'
                     }`}
                   >
                     {preset.label}
@@ -885,7 +885,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
               })}
             </div>
 
-            <div className="h-4 w-px mx-0.5 bg-white/15" aria-hidden="true" />
+            <div className="h-4 w-px mx-0.5 bg-white/20" aria-hidden="true" />
 
             {/* Energy Flow Play/Pause */}
             <button
@@ -894,7 +894,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
               className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer ${
                 flowPlaying
                   ? 'bg-white/12 text-[#00E5FF]'
-                  : 'hover:bg-white/10 text-slate-300'
+                  : 'hover:bg-white/10 text-slate-100'
               }`}
               title="이온 및 전력 흐름 애니메이션 전환"
             >
@@ -909,7 +909,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
               className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer ${
                 autoRotate
                   ? 'bg-white/12 text-[#8CC63F]'
-                  : 'hover:bg-white/10 text-slate-300'
+                  : 'hover:bg-white/10 text-slate-100'
               }`}
             >
               <RotateCw className="w-3 h-3" />
@@ -920,7 +920,7 @@ export const BloomServer3DViewer: React.FC<BloomServer3DViewerProps> = ({ classN
             <button
               type="button"
               onClick={handleResetView}
-              className="p-1.5 rounded-lg transition-colors cursor-pointer hover:bg-white/10 text-slate-300"
+              className="p-1.5 rounded-lg transition-colors cursor-pointer hover:bg-white/10 text-slate-100"
               aria-label="시점 초기화"
               title="시점 초기화"
             >

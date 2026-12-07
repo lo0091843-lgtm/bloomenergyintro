@@ -44,7 +44,7 @@ export const WhitepapersPage: React.FC<WhitepapersPageProps> = ({
   });
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
+    <div className="min-h-screen bg-white pt-28 pb-20">
       {/* Breadcrumb Header */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
@@ -56,20 +56,19 @@ export const WhitepapersPage: React.FC<WhitepapersPageProps> = ({
             <span>홈</span>
           </button>
           <span>/</span>
-          <span className="text-[#002D56] font-semibold">기술 백서 자료실</span>
+          <span className="text-[#002D56] font-semibold">기술 백서 요약</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-8">
           <div>
             <span className="text-xs font-bold text-[#8CC63F] bg-[#002D56] py-1 px-3 rounded-full uppercase tracking-wider">
-              공식 기술 백서 자료실 · 2026
+              기술 백서 요약 (공식 사이트 아님 · 데모)
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold text-[#002D56] mt-3 tracking-tight">
-              블룸 에너지 엔지니어링 기술 백서 자료실
+              블룸 에너지 엔지니어링 기술 요약 라이브러리
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
-              세계 최고 효율 고체산화물 연료전지 및 수전해 기술에 관한 학술적 분석 보고서와 
-              산업군별 마이크로그리드 아키텍처 실증 데이터를 제공합니다.
+              공개된 고체산화물 연료전지 및 수전해(SOEC) 기술 자료와 산업별 마이크로그리드 사례를 바탕으로 정리한 요약 자료입니다.
             </p>
           </div>
         </div>
@@ -183,7 +182,7 @@ export const WhitepapersPage: React.FC<WhitepapersPageProps> = ({
         <div className="mt-16 p-6 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#8CC63F] shrink-0" />
-            <span>모든 기술 백서는 글로벌 엔지니어링 표준 및 실험실 실측 데이터 기반으로 작성되었습니다.</span>
+            <span>출처: Bloom Energy 공식 데이터시트, INL SOEC 실증 자료, SEC Form 10-K 및 ESG 보고서를 참고해 재구성한 요약(데모)입니다.</span>
           </div>
           <button
             onClick={() => onNavigate('solutions')}

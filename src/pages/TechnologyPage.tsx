@@ -70,7 +70,7 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
+    <div className="min-h-screen bg-white pt-28 pb-20">
       {/* Top Breadcrumb & Page Kicker */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
@@ -131,7 +131,7 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                 고체산화물 연료전지 단전지(Unit Cell) 레이어 구조
               </h2>
             </div>
-            <div className="text-xs text-slate-400 font-mono">
+            <div className="text-xs text-slate-200 font-mono">
               작동 온도: 800°C · 전해질 두께: ~10μm
             </div>
           </div>
@@ -145,39 +145,39 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                 className={`p-3.5 rounded-xl text-left border transition-all cursor-pointer ${
                   selectedLayer === layer.id
                     ? 'bg-[#8CC63F] text-[#002D56] border-[#8CC63F] shadow-lg font-bold'
-                    : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:border-white/20'
+                    : 'bg-white/10 border-white/15 text-slate-100 hover:bg-white/15 hover:border-white/30'
                 }`}
               >
-                <div className="text-[10px] uppercase tracking-wider opacity-80">계층 0{layer.id + 1}</div>
+                <div className="text-[10px] uppercase tracking-wider">계층 0{layer.id + 1}</div>
                 <div className="text-xs sm:text-sm font-semibold truncate mt-0.5">{layer.name.split(' ')[0]}</div>
               </button>
             ))}
           </div>
 
           {/* Layer Detail Display */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/5 rounded-2xl p-6 sm:p-8 border border-white/15">
             {/* Visual Diagram Layer Simulation */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-2 p-6 bg-slate-900/60 rounded-xl border border-white/10 text-center">
+            <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-2 p-6 bg-slate-900/75 rounded-xl border border-white/15 text-center">
               <div className={`w-full py-3 px-4 rounded-lg border text-xs font-mono transition-all ${
-                selectedLayer === 0 ? 'bg-[#8CC63F] text-[#002D56] font-bold border-[#8CC63F] scale-105' : 'bg-slate-800 text-slate-300 border-slate-700'
+                selectedLayer === 0 ? 'bg-[#8CC63F] text-[#002D56] font-bold border-[#8CC63F] scale-105' : 'bg-slate-800 text-slate-100 border-slate-600'
               }`}>
                 [연료극 Anode] 연료 유입 (H₂, CH₄, Biogas)
               </div>
               <div className="h-4 w-1 tech-line-cyan"></div>
               <div className={`w-full py-4 px-4 rounded-lg border text-xs font-mono transition-all ${
-                selectedLayer === 1 ? 'bg-[#00E5FF] text-[#002D56] font-bold border-[#00E5FF] scale-105 shadow-md shadow-[#00E5FF]/20' : 'bg-slate-800/80 text-slate-200 border-slate-700'
+                selectedLayer === 1 ? 'bg-[#00E5FF] text-[#002D56] font-bold border-[#00E5FF] scale-105 shadow-md shadow-[#00E5FF]/20' : 'bg-slate-800 text-slate-100 border-slate-600'
               }`}>
                 [고체산화물 전해질 Electrolyte] O²⁻ 이온 이동 통로
               </div>
               <div className="h-4 w-1 tech-line-cyan"></div>
               <div className={`w-full py-3 px-4 rounded-lg border text-xs font-mono transition-all ${
-                selectedLayer === 2 ? 'bg-[#8CC63F] text-[#002D56] font-bold border-[#8CC63F] scale-105' : 'bg-slate-800 text-slate-300 border-slate-700'
+                selectedLayer === 2 ? 'bg-[#8CC63F] text-[#002D56] font-bold border-[#8CC63F] scale-105' : 'bg-slate-800 text-slate-100 border-slate-600'
               }`}>
                 [공기극 Cathode] 산소 분자 환원 (Air Input)
               </div>
               <div className="h-4 w-1 tech-line"></div>
               <div className={`w-full py-2.5 px-4 rounded-lg border text-xs font-mono transition-all ${
-                selectedLayer === 3 ? 'bg-amber-400 text-[#002D56] font-bold border-amber-400 scale-105' : 'bg-slate-800 text-slate-400 border-slate-700'
+                selectedLayer === 3 ? 'bg-amber-400 text-[#002D56] font-bold border-amber-400 scale-105' : 'bg-slate-800 text-slate-100 border-slate-600'
               }`}>
                 [인터커넥터 Interconnect] 스택 직렬 집전판
               </div>
@@ -192,26 +192,26 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
                 <h3 className="text-2xl font-bold text-white">{layers[selectedLayer].name}</h3>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-xs font-mono bg-white/5 p-4 rounded-xl border border-white/5">
+              <div className="grid grid-cols-2 gap-4 text-xs font-mono bg-white/10 p-4 rounded-xl border border-white/10">
                 <div>
-                  <span className="text-slate-400 block text-[11px]">핵심 소재:</span>
+                  <span className="text-slate-200 block text-[11px]">핵심 소재:</span>
                   <span className="text-white font-semibold">{layers[selectedLayer].material}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[11px]">설계 두께:</span>
+                  <span className="text-slate-200 block text-[11px]">설계 두께:</span>
                   <span className="text-white font-semibold">{layers[selectedLayer].thickness}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[11px]">운전 온도:</span>
+                  <span className="text-slate-200 block text-[11px]">운전 온도:</span>
                   <span className="text-[#8CC63F] font-semibold">{layers[selectedLayer].temperature}</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[11px]">전기화학 반응식:</span>
+                  <span className="text-slate-200 block text-[11px]">전기화학 반응식:</span>
                   <span className="text-[#00E5FF] font-semibold">{layers[selectedLayer].reaction}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed pt-1">
+              <p className="text-xs text-slate-100 leading-relaxed pt-1">
                 {layers[selectedLayer].function}
               </p>
 
@@ -244,11 +244,11 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
               <tr className="bg-[#002D56] text-white">
                 <th className="p-4 font-semibold">비교 항목</th>
                 <th className="p-4 font-bold text-[#8CC63F] bg-[#001A33] border-x border-[#8CC63F]/30">
-                  블룸 에너지 SOFC (추천)
+                  블룸 에너지 SOFC (비교 대상)
                 </th>
-                <th className="p-4 font-semibold text-slate-300">가스터빈 (Gas Turbine)</th>
-                <th className="p-4 font-semibold text-slate-300">저온 수소전지 (PEMFC)</th>
-                <th className="p-4 font-semibold text-slate-300">디젤 비상 발전기</th>
+                <th className="p-4 font-semibold text-slate-100">가스터빈 (Gas Turbine)</th>
+                <th className="p-4 font-semibold text-slate-100">저온 수소전지 (PEMFC)</th>
+                <th className="p-4 font-semibold text-slate-100">디젤 비상 발전기</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 bg-white">
@@ -271,6 +271,9 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
             </tbody>
           </table>
         </div>
+        <p className="text-[11px] text-slate-500 mt-3 text-right">
+          출처: Bloom Energy Energy Server 제품 데이터시트(LHV 기준) 및 미 에너지부(DOE) 연료전지 비교 기술 보고서
+        </p>
       </section>
 
       {/* Section 3: Modular Scale Architecture (스택 -> 모듈 -> 시스템) */}
@@ -322,14 +325,17 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
             <div className="bg-[#002D56] text-white p-6 rounded-2xl border border-[#8CC63F] shadow-sm text-center">
               <div className="text-xs font-bold text-[#8CC63F] mb-1">4단계 (전력망 연계)</div>
               <h4 className="text-lg font-bold text-white mb-2">마이크로그리드</h4>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-100 leading-relaxed">
                 단일 제어 소프트웨어로 연동되어 무정전 병렬 운전되는 메가와트(MW)급 발전소
               </p>
-              <div className="mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-[#8CC63F]">
+              <div className="mt-4 pt-3 border-t border-white/15 text-[11px] font-mono text-[#8CC63F]">
                 출력: 1MW ~ 100MW+ 확장
               </div>
             </div>
           </div>
+          <p className="text-[11px] text-slate-500 mt-6 text-center">
+            출처: Bloom Energy 모듈형 아키텍처 기술 안내서 (Cell → Stack → Energy Server 300kW~500kW 모듈 → MW급 마이크로그리드)
+          </p>
         </div>
       </section>
 
@@ -338,7 +344,7 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({
         <div className="p-8 bg-[#002D56] text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-xl font-bold">귀사의 설비에 맞는 발전 용량을 산출해 보세요</h3>
-            <p className="text-xs text-slate-300 mt-1">온라인 계산기로 부지 면적, 절감액 및 탄소 감축량을 1분 만에 확인하실 수 있습니다.</p>
+            <p className="text-xs text-slate-100 mt-1">온라인 계산기로 부지 면적, 절감액 및 탄소 감축량을 1분 만에 확인하실 수 있습니다. (비공식 데모)</p>
           </div>
           <button
             onClick={() => onNavigate('solutions')}

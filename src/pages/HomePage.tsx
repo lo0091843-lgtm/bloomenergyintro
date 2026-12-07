@@ -95,9 +95,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
           {/* Hero Top Kicker */}
-          <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full border border-[#8CC63F]/40 bg-[#002D56]/60 text-[#8CC63F] text-xs font-semibold tracking-wider mb-8 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full border border-[#8CC63F]/50 bg-[#002D56]/80 text-[#8CC63F] text-xs font-semibold tracking-wider mb-8 backdrop-blur-sm">
             <span className="w-2 h-2 rounded-full bg-[#8CC63F]"></span>
-            <span>미래를 대비하는 완벽한 전력 · 차세대 청정 에너지</span>
+            <span>비공식 기술 소개 페이지 (공식 사이트 아님) · 차세대 청정 에너지</span>
           </div>
 
           {/* Main Headline */}
@@ -109,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </h1>
 
           {/* Sub Copy */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-300 font-light mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-slate-100 font-light mb-12 max-w-3xl mx-auto leading-relaxed">
             전 세계 최고 수준의 효율을 자랑하는 고체산화물 연료전지(SOFC) 기술.<br className="hidden md:block" />
             귀사의 비즈니스에 완벽한 에너지 독립과 무탄소 청정 미래를 동시에 선사합니다.
           </p>
@@ -127,36 +127,39 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <button
               onClick={() => onOpenWhitepaper('wp-flagship-2026')}
-              className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/15 hover:border-[#8CC63F] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-sm backdrop-blur-sm"
+              className="w-full sm:w-auto px-8 py-4 bg-white/10 border border-white/30 text-white font-semibold rounded-xl hover:bg-white/20 hover:border-[#8CC63F] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer text-sm backdrop-blur-sm"
             >
               <Download className="w-4 h-4 text-[#8CC63F]" />
-              <span>최신 기술 백서 다운로드 (2026)</span>
+              <span>기술 백서 요약 보기 (데모)</span>
             </button>
           </div>
 
           {/* Quick Metrics Bar below Hero */}
-          <div className="mt-16 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
+          <div className="mt-16 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
             <div>
-              <div className="text-slate-400 text-xs">전기 발전 효율 (단독)</div>
+              <div className="text-slate-200 text-xs font-medium">전기 발전 효율 (단독)</div>
               <div className="text-2xl sm:text-3xl font-bold text-white mt-1">60%+</div>
-              <div className="text-[11px] text-[#8CC63F]">업계 최고 수준 (LHV)</div>
+              <div className="text-[11px] text-[#8CC63F]">LHV 기준 (최대 65%)</div>
             </div>
             <div>
-              <div className="text-slate-400 text-xs">상시 전력 가동률</div>
+              <div className="text-slate-200 text-xs font-medium">상시 전력 가동률</div>
               <div className="text-2xl sm:text-3xl font-bold text-white mt-1">99.999%</div>
-              <div className="text-[11px] text-[#8CC63F]">무정전 마이크로그리드</div>
+              <div className="text-[11px] text-[#8CC63F]">N+1 무정전 마이크로그리드</div>
             </div>
             <div>
-              <div className="text-slate-400 text-xs">냉각수 소모량</div>
+              <div className="text-slate-200 text-xs font-medium">냉각수 소모량</div>
               <div className="text-2xl sm:text-3xl font-bold text-white mt-1">0 L</div>
-              <div className="text-[11px] text-[#8CC63F]">무수(Waterless) 설계</div>
+              <div className="text-[11px] text-[#8CC63F]">무수(Waterless) 공랭 설계</div>
             </div>
             <div>
-              <div className="text-slate-400 text-xs">유해물질(NOx/SOx)</div>
+              <div className="text-slate-200 text-xs font-medium">유해물질(NOx/SOx)</div>
               <div className="text-2xl sm:text-3xl font-bold text-white mt-1">0.00 ppm</div>
-              <div className="text-[11px] text-[#8CC63F]">무연소 전기화학</div>
+              <div className="text-[11px] text-[#8CC63F]">무연소 전기화학 반응</div>
             </div>
           </div>
+          <p className="mt-4 text-left text-[11px] text-slate-200">
+            출처: Bloom Energy Server(ES5/Series 10) 공식 제품 데이터시트 · AlwaysON 마이크로그리드 기술 사양서
+          </p>
         </div>
       </section>
 
@@ -229,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         2단계 (세라믹 스택 반응)
                       </div>
                       <h4 className="text-sm font-bold text-white mt-0.5">산소 이온(O²⁻) 투과 및 DC 전력 생산</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed mt-0.5">
+                      <p className="text-xs text-slate-100 leading-relaxed mt-0.5">
                         발광 시안 입자는 800°C 세라믹 층을 투과하는 산소 이온(O²⁻)을, 앰버 골드 라인은 외부 회로의 청정 DC 전력 흐름을 시각화합니다.
                       </p>
                     </div>
@@ -271,6 +274,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* Right Column: Interactive 16:9 3D Exploded Cutaway Viewer */}
             <div className="lg:col-span-7 flex flex-col">
               <BloomServer3DViewer className="w-full" />
+              <p className="mt-2 text-[11px] text-slate-600 text-center font-medium">
+                AI 생성 3D 모델링
+              </p>
             </div>
           </div>
 
@@ -287,7 +293,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed mb-4">
                 블룸 에너지 발전 시스템은 화학 에너지를 터빈의 기계적 회전 과정 없이 직접 전기로 변환합니다. 기존 화력발전소 대비 높은 전기 효율과 함께, 송배전 손실이 없는 온사이트 전력망을 완성합니다.
               </p>
-              <ul className="space-y-2 text-xs text-slate-700">
+              <ul className="space-y-2 text-xs text-slate-700 mb-4">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#8CC63F] shrink-0" />
                   <span>송배전 손실 제로 (공장 및 데이터센터 내 직결)</span>
@@ -297,6 +303,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span>회전 마모 부품 최소화로 20년 이상의 시스템 수명</span>
                 </li>
               </ul>
+              <div className="text-[11px] text-slate-500 pt-3 border-t border-slate-200">
+                출처: Bloom Energy Energy Server 제품 사양서 (단독 전기 효율 55~65% LHV, 열병합 시 최대 90%)
+              </div>
             </div>
 
             <div className="p-8 bg-slate-50 rounded-2xl border border-slate-200">
@@ -310,7 +319,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed mb-4">
                 블룸의 고체산화물 플랫폼은 역방향 가역 반응을 지원합니다. 고온 수증기와 신재생 잉여 전력을 주입하면, 물을 분해하여 그린 수소를 고효율로 생산하는 SOEC 시스템으로 전환됩니다.
               </p>
-              <ul className="space-y-2 text-xs text-slate-700">
+              <ul className="space-y-2 text-xs text-slate-700 mb-4">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#8CC63F] shrink-0" />
                   <span>기존 저온 수전해(PEM/ALK) 대비 최대 45% 전력 절감</span>
@@ -320,6 +329,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span>원자력 및 산업 폐열과 결합 시 LCOH 극대화</span>
                 </li>
               </ul>
+              <div className="text-[11px] text-slate-500 pt-3 border-t border-slate-200">
+                출처: Bloom Energy SOEC 백서 및 미국 아이다호 국립연구소(INL) 고온 수전해 실증 평가
+              </div>
             </div>
           </div>
         </div>
@@ -527,56 +539,66 @@ export const HomePage: React.FC<HomePageProps> = ({
                 숫자로 증명된<br />
                 글로벌 에너지 리더십
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-100 text-sm sm:text-base leading-relaxed">
                 전 세계 1GW 이상의 누적 설치 실적과 주요 글로벌 기업들이 이미 블룸 에너지와 함께 무중단 탄소 중립을 실현하고 있습니다.
+              </p>
+              <p className="text-slate-200 text-[11px] mt-3">
+                출처: Bloom Energy SEC Form 10-K 연차보고서 · 지속가능성(ESG) 보고서 (글로벌 누적 1GW+ 배치 실적)
               </p>
             </div>
 
             {/* Rolling Counters */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="p-6 bg-white/5 border-l-4 border-[#8CC63F] rounded-r-2xl backdrop-blur-sm">
-                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">
-                  누적 생산 전력량 (TWh)
+              <div className="p-6 bg-white/10 border-l-4 border-[#8CC63F] rounded-r-2xl backdrop-blur-sm">
+                <div className="text-slate-200 text-xs font-bold uppercase tracking-wider mb-1">
+                  누적 생산 전력량 (MWh 기준 환산)
                 </div>
                 <div className="text-4xl sm:text-5xl font-black text-white flex items-baseline font-mono tabular-nums">
                   <span>{powerCounter.toLocaleString()}</span>
                   <span className="text-[#8CC63F] text-2xl ml-1">+</span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-2">전 세계 1,000+ 프로젝트 집계</div>
+                <div className="text-[11px] text-slate-200 mt-2">
+                  글로벌 설치 현장 예시 집계치 (시뮬레이션 카운터)
+                </div>
               </div>
 
-              <div className="p-6 bg-white/5 border-l-4 border-[#8CC63F] rounded-r-2xl backdrop-blur-sm">
-                <div className="text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">
+              <div className="p-6 bg-white/10 border-l-4 border-[#8CC63F] rounded-r-2xl backdrop-blur-sm">
+                <div className="text-slate-200 text-xs font-bold uppercase tracking-wider mb-1">
                   절감된 탄소 배출량 (Metric Tons)
                 </div>
                 <div className="text-4xl sm:text-5xl font-black text-white flex items-baseline font-mono tabular-nums">
                   <span>{carbonCounter.toLocaleString()}</span>
                   <span className="text-[#8CC63F] text-2xl ml-1">+</span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-2">석탄 전력망 대비 순 감축량</div>
+                <div className="text-[11px] text-slate-200 mt-2">
+                  석탄 전력망 대비 누적 감축 예시 (ESG 보고서 기준)
+                </div>
               </div>
             </div>
           </div>
 
           {/* Trusted by Global Fortune 100 Companies */}
           <div>
-            <p className="text-center text-xs text-slate-400 font-semibold tracking-widest uppercase mb-8">
+            <p className="text-center text-xs text-slate-100 font-semibold tracking-widest uppercase mb-2">
               포춘 100대 글로벌 기업 및 하이퍼스케일러의 선택
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-14 opacity-70 hover:opacity-100 transition-opacity">
-              <div className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 font-bold text-sm tracking-tight">
+            <p className="text-center text-[11px] text-slate-200 mb-8">
+              출처: Bloom Energy 공식 고객 도입 사례집 및 SEC 연차보고서 (Equinix, Intel, SK에코플랜트, Kaiser Permanente 등 공개 파트너십)
+            </p>
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-slate-100">
+              <div className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 font-bold text-sm tracking-tight">
                 <Database className="w-5 h-5 text-[#8CC63F]" /> EQUINIX DATA
               </div>
-              <div className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 font-bold text-sm tracking-tight">
+              <div className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 font-bold text-sm tracking-tight">
                 <Cpu className="w-5 h-5 text-[#8CC63F]" /> INTEL FAB
               </div>
-              <div className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 font-bold text-sm tracking-tight">
+              <div className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 font-bold text-sm tracking-tight">
                 <Server className="w-5 h-5 text-[#8CC63F]" /> SK ECOPLANT
               </div>
-              <div className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 font-bold text-sm tracking-tight">
+              <div className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 font-bold text-sm tracking-tight">
                 <HeartPulse className="w-5 h-5 text-[#8CC63F]" /> KAISER PERMANENTE
               </div>
-              <div className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 font-bold text-sm tracking-tight">
+              <div className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 font-bold text-sm tracking-tight">
                 <ShieldCheck className="w-5 h-5 text-[#8CC63F]" /> FEDEX FREIGHT
               </div>
             </div>
@@ -666,8 +688,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span className="flex-1 text-center text-[#002D56] font-bold">블룸 SOEC</span>
                 </div>
 
-                <p className="text-center text-[11px] text-slate-400 mt-5">
-                  * 상용 100°C 스팀 열원 연계 기준 시뮬레이션 및 국가 인증 시험 데이터
+                <p className="text-center text-[11px] text-slate-500 mt-5">
+                  출처: Bloom Energy SOEC 기술 백서 및 미국 아이다호 국립연구소(INL) 고온 수증기 전기분해(100°C+ 스팀 연계) 실증 데이터
                 </p>
               </div>
             </div>
@@ -681,8 +703,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             지금 바로 귀사의 맞춤형 분산 전력을 설계하세요
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-            원하는 발전 용량과 설치 부지만 입력하면 즉시 예상 발전량, 탄소 절감 효과 및 초기 투자 회수 기간을 시뮬레이션할 수 있습니다.
+          <p className="text-slate-100 text-sm sm:text-base max-w-2xl mx-auto">
+            원하는 발전 용량과 설치 부지만 입력하면 즉시 예상 발전량, 탄소 절감 효과 및 초기 투자 회수 기간을 시뮬레이션할 수 있습니다. (비공식 데모 시뮬레이터)
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <button

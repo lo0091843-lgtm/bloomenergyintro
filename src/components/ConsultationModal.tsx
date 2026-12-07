@@ -68,7 +68,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+            className="text-slate-100 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
             aria-label="닫기"
           >
             <X className="w-5 h-5" />
@@ -83,11 +83,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <CheckCircle className="w-8 h-8" />
               </div>
               <h4 className="text-2xl font-bold text-[#002D56]">
-                상담 신청이 정상 접수되었습니다
+                시뮬레이션 문의가 데모 접수되었습니다
               </h4>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                블룸 에너지 코리아의 전문 솔루션 아키텍트 팀이 영업일 기준 24시간 이내에 기재해주신 
-                <strong className="text-slate-900"> {formData.email}</strong>로 1:1 기술 분석서와 도입 타당성 검토 일정을 안내해 드리겠습니다.
+                본 화면은 <strong>공식 사이트가 아닌</strong> 비공식 데모 UI로, 입력하신 정보(
+                <strong className="text-slate-900">{formData.email}</strong>)는 실제 외부 서버나 기업으로 전송되지 않습니다.
               </p>
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 max-w-md mx-auto text-left text-xs space-y-1 text-slate-600 font-mono">
                 <div>접수 번호: <strong>BE-2026-KR-{Math.floor(100000 + Math.random() * 900000)}</strong></div>
@@ -107,7 +107,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <p className="text-slate-600 text-xs mb-4">
-                귀사의 비즈니스 환경에 최적화된 발전 용량, 부지 레이아웃, 탄소 감축 시나리오 및 경제성(TCO) 분석 보고서를 무료로 제공해 드립니다.
+                [비공식 데모] 실제 기업 상담 접수 창구가 아니며, 시뮬레이션 화면 체험용 입력 양식입니다.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

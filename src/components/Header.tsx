@@ -6,12 +6,14 @@ interface HeaderProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
   onOpenConsultation: () => void;
+  onScrollToCredits: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   currentPage,
   onNavigate,
   onOpenConsultation,
+  onScrollToCredits,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -29,20 +31,33 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
   };
 
+  const handleCreditsClick = () => {
+    setMobileMenuOpen(false);
+    onScrollToCredits();
+  };
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#002D56]/95 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
+    <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#002D56]/95 backdrop-blur-md border-b border-white/15">
+      {/* Unofficial Site Disclaimer Bar */}
+      <div className="bg-[#001226] border-b border-white/10 px-4 py-1 text-center text-[11px] text-slate-100">
+        <span className="font-bold text-[#8CC63F] mr-1.5">[공식 사이트 아님]</span>
+        <span>
+          본 웹페이지는 Bloom Energy의 공식 사이트가 아니며, 공개된 기술 자료를 바탕으로 제작된 비공식 소개·3D 데모 페이지입니다.
+        </span>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-8">
         {/* Zone 1: Brand wordmark (single element) */}
         <button
           onClick={() => handleNavClick('home')}
           className="text-2xl font-bold tracking-tighter text-white whitespace-nowrap shrink-0 flex items-center group cursor-pointer"
-          aria-label="Bloom Energy 홈으로 이동"
+          aria-label="홈으로 이동"
         >
           BLOOM<span className="text-[#8CC63F] group-hover:scale-125 transition-transform inline-block">.</span>
         </button>
 
         {/* Zone 2: Navigation Links (single-line whitespace-nowrap) */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-100">
           {navItems.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -52,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors whitespace-nowrap shrink-0 py-1 relative text-sm cursor-pointer ${
                   isActive
                     ? 'text-[#8CC63F] font-semibold'
-                    : 'text-slate-200 hover:text-[#8CC63F]'
+                    : 'text-slate-100 hover:text-[#8CC63F]'
                 }`}
               >
                 {item.label}
@@ -62,6 +77,12 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             );
           })}
+          <button
+            onClick={handleCreditsClick}
+            className="transition-colors whitespace-nowrap shrink-0 py-1 relative text-sm cursor-pointer text-slate-100 hover:text-[#8CC63F]"
+          >
+            Credits
+          </button>
         </nav>
 
         {/* Zone 3: 1 Primary Action */}
@@ -102,6 +123,12 @@ export const Header: React.FC<HeaderProps> = ({
                 {item.label}
               </button>
             ))}
+            <button
+              onClick={handleCreditsClick}
+              className="text-left px-3 py-2 rounded-md font-medium transition-colors text-slate-200 hover:bg-white/5 hover:text-white"
+            >
+              Credits
+            </button>
           </div>
           <div className="pt-3 border-t border-white/10">
             <button

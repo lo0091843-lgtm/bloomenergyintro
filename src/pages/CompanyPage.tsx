@@ -23,7 +23,7 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
   onOpenConsultation,
 }) => {
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
+    <div className="min-h-screen bg-white pt-28 pb-20">
       {/* Breadcrumb Header */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
@@ -41,7 +41,7 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-8">
           <div>
             <span className="text-xs font-bold text-[#8CC63F] bg-[#002D56] py-1 px-3 rounded-full uppercase tracking-wider">
-              블룸 에너지 소개
+              블룸 에너지 소개 (비공식 정리)
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold text-[#002D56] mt-3 tracking-tight">
               화성 탐사에서 시작된 청정 에너지의 혁신
@@ -57,7 +57,7 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
               onClick={onOpenConsultation}
               className="px-4 py-2.5 bg-[#8CC63F] text-[#002D56] text-xs font-bold rounded-lg hover:bg-white border border-[#8CC63F] transition-colors cursor-pointer shadow-sm"
             >
-              기업 협력 및 도입 문의
+              도입 시뮬레이션 문의 (데모)
             </button>
           </div>
         </div>
@@ -76,22 +76,28 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
                 "화성에서 산소를 만들 수 있다면,<br />
                 지구에서 가장 깨끗한 전기를 만들 수 있다."
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-                블룸 에너지 창업자 KR Sridhar 박사는 NASA 아메스 연구센터에서 화성 대기의 이산화탄소를 분해해 산소와 연료를 만드는 연구를 지휘했습니다. 
-                이 장치를 지구 환경에 맞게 역방향으로 작동시키면 화석연료 연소 없이 전기를 생산할 수 있다는 통찰에서 2001년 블룸 에너지가 탄생했습니다.
+              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed max-w-2xl">
+                블룸 에너지 창업자 KR Sridhar 박사는 NASA 아메스 연구센터·애리조나 대학교에서 화성 대기의 이산화탄소를 분해해 산소와 연료를 만드는 연구를 지휘했습니다. 
+                이 장치를 지구 환경에 맞게 역방향으로 작동시키면 화석연료 연소 없이 전기를 생산할 수 있다는 통찰에서 2001년 블룸 에너지(전신 Ion America)가 탄생했습니다.
               </p>
-              <div className="pt-2 flex items-center gap-6 text-xs text-slate-400 font-mono">
-                <div>설립: <strong>2001년 (실리콘밸리)</strong></div>
-                <div>본사: <strong>San Jose, California</strong></div>
-                <div>상장: <strong>NYSE (BE)</strong></div>
+              <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-200 font-mono">
+                <div>설립: <strong className="text-white">2001년 (실리콘밸리)</strong></div>
+                <div>본사: <strong className="text-white">San Jose, California</strong></div>
+                <div>상장: <strong className="text-white">NYSE (BE)</strong></div>
               </div>
+              <p className="text-[11px] text-slate-200 pt-1">
+                출처: Bloom Energy 공식 기업 연혁(bloomenergy.com/company) 및 SEC 상장 공시(Form S-1 / 10-K)
+              </p>
             </div>
 
-            <div className="lg:col-span-4 bg-white/5 rounded-2xl p-6 border border-white/10 text-center space-y-4">
+            <div className="lg:col-span-4 bg-white/10 rounded-2xl p-6 border border-white/15 text-center space-y-4">
               <div className="text-4xl sm:text-5xl font-black text-[#8CC63F] font-mono">1,000+</div>
-              <div className="text-xs text-white font-semibold">글로벌 상용 사이트 구축 완료</div>
-              <p className="text-[11px] text-slate-400 leading-normal">
+              <div className="text-xs text-white font-semibold">글로벌 상용 사이트 구축 완료 (1GW+ 누적)</div>
+              <p className="text-[11px] text-slate-100 leading-normal">
                 미국, 한국, 일본, 인도, 유럽 전역의 하이퍼스케일러 및 포춘 100 제조 라인에서 실증 운전 중
+              </p>
+              <p className="text-[10px] text-slate-200 pt-2 border-t border-white/15">
+                출처: Bloom Energy Form 10-K 연차보고서 및 2024·2025 ESG 보고서
               </p>
             </div>
           </div>
@@ -117,10 +123,10 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
             <Building2 className="w-8 h-8 text-[#002D56] mb-4" />
             <h3 className="text-lg font-bold text-[#002D56] mb-2">블룸에너지 코리아</h3>
             <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              국내 데이터센터, 병원, 산업 단지를 위한 맞춤형 엔지니어링 설계 및 24/7 실시간 원격 관제 서비스를 서울 본부에서 직접 제공합니다.
+              국내 데이터센터, 병원, 산업 단지를 위한 맞춤형 엔지니어링 설계 및 24/7 실시간 원격 관제 서비스를 지원합니다.
             </p>
             <div className="text-[11px] font-mono text-slate-500">
-              위치: 서울시 강남구 테헤란로
+              출처: Bloom Energy Korea 및 국내 파트너 공개 보도자료
             </div>
           </div>
 
@@ -131,7 +137,7 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
               합작법인(블룸SK퓨얼셀)을 설립하여 경북 구미에 첨단 제조 공장을 완공하고, 고체산화물 연료전지 국산화와 부품 공급망을 육성하고 있습니다.
             </p>
             <div className="text-[11px] font-mono text-slate-500">
-              구미 제조공장 연산 50MW+ 생산
+              구미 공장 연산 50MW+ · 출처: SK에코플랜트·블룸에너지 합작 보도자료(2020)
             </div>
           </div>
 
@@ -142,7 +148,7 @@ export const CompanyPage: React.FC<CompanyPageProps> = ({
               한국가스안전공사(KGS) 설계단계검사 통과, UL 2200 안전 인증, ISO 9001 품질경영 인증을 획득하여 신뢰성을 공인받았습니다.
             </p>
             <div className="text-[11px] font-mono text-slate-500">
-              KGS / UL / CE / ISO 인증 완비
+              출처: KGS·UL 2200·ISO 9001 인증 공시 및 제품 규격서
             </div>
           </div>
         </div>

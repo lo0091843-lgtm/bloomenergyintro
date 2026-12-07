@@ -49,7 +49,7 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
+    <div className="min-h-screen bg-white pt-28 pb-20">
       {/* Breadcrumb Header */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
@@ -149,7 +149,7 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
             <h2 className="text-2xl sm:text-4xl font-bold mt-2">
               수소 시대를 여는 3단계 단계별 전환 로드맵
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2">
+            <p className="text-xs sm:text-sm text-slate-100 mt-2">
               인프라가 갖춰지기 전에는 천연가스로 즉시 경제성을 확보하고, 수소 경제가 열리면 소프트웨어 제어만으로 100% 무탄소로 전환됩니다.
             </p>
           </div>
@@ -162,13 +162,13 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
                 className={`p-6 rounded-2xl text-left border transition-all cursor-pointer ${
                   selectedMilestone === idx
                     ? 'bg-[#8CC63F] text-[#002D56] border-[#8CC63F] shadow-lg font-bold'
-                    : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                    : 'bg-white/10 border-white/15 text-slate-100 hover:bg-white/15'
                 }`}
               >
-                <div className="text-xs uppercase tracking-wider font-mono opacity-80">{m.year}</div>
+                <div className="text-xs uppercase tracking-wider font-mono">{m.year}</div>
                 <h4 className="text-base font-bold mt-1">{m.title}</h4>
                 <div className={`mt-3 inline-block px-2.5 py-1 rounded-full text-xs font-bold ${
-                  selectedMilestone === idx ? 'bg-[#002D56] text-[#8CC63F]' : 'bg-white/10 text-[#8CC63F]'
+                  selectedMilestone === idx ? 'bg-[#002D56] text-[#8CC63F]' : 'bg-white/15 text-[#8CC63F]'
                 }`}>
                   {m.reduction}
                 </div>
@@ -177,11 +177,14 @@ export const SustainabilityPage: React.FC<SustainabilityPageProps> = ({
           </div>
 
           {/* Active Milestone Explanation */}
-          <div className="p-6 bg-white/5 rounded-2xl border border-white/10 text-slate-300 text-xs sm:text-sm leading-relaxed">
+          <div className="p-6 bg-white/10 rounded-2xl border border-white/15 text-slate-100 text-xs sm:text-sm leading-relaxed">
             <strong className="text-white block mb-2 text-base">
               {roadmapMilestones[selectedMilestone].title}
             </strong>
             <p>{roadmapMilestones[selectedMilestone].desc}</p>
+            <p className="text-[11px] text-slate-200 mt-3 pt-3 border-t border-white/15">
+              출처: Bloom Energy 지속가능성(ESG) 보고서 (수자원·대기오염물질 제로, 1/100 부지 면적 및 단계적 수소 전환 로드맵)
+            </p>
           </div>
         </div>
       </section>

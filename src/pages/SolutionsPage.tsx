@@ -56,7 +56,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
   const estimatedSavingsPercent = enableHeatRecovery ? 35 : 24;
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
+    <div className="min-h-screen bg-white pt-28 pb-20">
       {/* Breadcrumb Header */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
@@ -235,89 +235,93 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
             {/* Right Live Simulation Output Column */}
             <div className="lg:col-span-5 flex flex-col justify-between bg-[#001A33] text-white p-8 rounded-3xl border border-slate-800 shadow-xl">
               <div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#8CC63F]" />
                     <span className="text-xs font-bold text-[#8CC63F] uppercase tracking-wider">
-                      실시간 시뮬레이션 결과 리포트
+                      실시간 시뮬레이션 결과 (데모)
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">2026 최신 모델</span>
+                  <span className="text-[11px] font-mono text-slate-200">비공식 추정치</span>
                 </div>
 
                 {/* Primary Metric: Annual Generation */}
                 <div className="mb-6">
-                  <div className="text-xs text-slate-400 font-medium mb-1">연간 예상 무중단 발전량</div>
+                  <div className="text-xs text-slate-200 font-medium mb-1">연간 예상 무중단 발전량</div>
                   <div className="text-3xl sm:text-4xl font-black text-white font-mono tabular-nums tracking-tight">
                     {annualMWh.toLocaleString()} <span className="text-lg font-bold text-[#8CC63F]">MWh / year</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">
-                    연간 8,760시간 기준 가동률 99.999% 적용
+                  <div className="text-[11px] text-slate-200 mt-1">
+                    연간 8,760시간 · 이용률 95% 가정 (설계 가용률 목표 99.999%)
                   </div>
                 </div>
 
                 {/* Metric Grid */}
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <div className="bg-white/10 p-4 rounded-xl border border-white/15">
+                    <div className="text-[11px] text-slate-200 flex items-center gap-1">
                       <Leaf className="w-3.5 h-3.5 text-[#8CC63F]" />
                       <span>연간 CO₂ 감축량</span>
                     </div>
                     <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                       {co2SavingsTons.toLocaleString()} <span className="text-xs font-normal text-[#8CC63F]">톤</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-1">소나무 약 {Math.round(co2SavingsTons * 150).toLocaleString()}그루 효과</div>
+                    <div className="text-[10px] text-slate-200 mt-1">소나무 약 {Math.round(co2SavingsTons * 150).toLocaleString()}그루 효과</div>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <div className="bg-white/10 p-4 rounded-xl border border-white/15">
+                    <div className="text-[11px] text-slate-200 flex items-center gap-1">
                       <TrendingDown className="w-3.5 h-3.5 text-[#00E5FF]" />
                       <span>예상 에너지 비용 절감</span>
                     </div>
                     <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                       {estimatedSavingsPercent}% <span className="text-xs font-normal text-[#00E5FF]">절감</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-1">기존 피크요금 + 송전망 대비</div>
+                    <div className="text-[10px] text-slate-200 mt-1">기존 피크요금 + 송전망 대비</div>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <div className="bg-white/10 p-4 rounded-xl border border-white/15">
+                    <div className="text-[11px] text-slate-200 flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-amber-400" />
                       <span>설치 및 가동 소요 기간</span>
                     </div>
                     <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                       6 ~ 12 <span className="text-xs font-normal text-amber-400">개월</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-1">기존 전력망(4~7년) 대비 70% 단축</div>
+                    <div className="text-[10px] text-slate-200 mt-1">기존 전력망(4~7년) 대비 단축</div>
                   </div>
 
-                  <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                  <div className="bg-white/10 p-4 rounded-xl border border-white/15">
+                    <div className="text-[11px] text-slate-200 flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#8CC63F]" />
                       <span>부지 절감 면적</span>
                     </div>
                     <div className="text-2xl font-bold font-mono text-white mt-1 tabular-nums">
                       {footprintSavedM2.toLocaleString()} <span className="text-xs font-normal text-[#8CC63F]">m²</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-1">태양광 대비 1/100 풋프린트</div>
+                    <div className="text-[10px] text-slate-200 mt-1">태양광 대비 1/100 풋프린트</div>
                   </div>
                 </div>
 
                 {/* Summary Box */}
-                <div className="p-4 bg-white/5 rounded-xl border border-white/10 text-xs text-slate-300 space-y-1.5 mb-6">
+                <div className="p-4 bg-white/10 rounded-xl border border-white/15 text-xs text-slate-100 space-y-1.5 mb-4">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">선택 산업:</span>
+                    <span className="text-slate-200">선택 산업:</span>
                     <span className="font-semibold text-white">{selectedIndustry}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">발전 시스템:</span>
+                    <span className="text-slate-200">발전 시스템:</span>
                     <span className="font-semibold text-[#8CC63F]">Bloom Energy Server {powerCapacity}MW</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">열병합 효율:</span>
+                    <span className="text-slate-200">열병합 효율:</span>
                     <span className="font-semibold text-white">{enableHeatRecovery ? '최대 90% (스팀 연동)' : '60%+ (전기 전용)'}</span>
                   </div>
                 </div>
+
+                <p className="text-[11px] text-slate-200 mb-5 leading-relaxed">
+                  출처: Bloom Energy 데이터시트(단독 60%+ / CHP 90% / AlwaysON 99.999%) 및 ESG 보고서 기준 단순 모델링 결과입니다.
+                </p>
               </div>
 
               {/* CTA Button to Request Engineering Proposal */}
@@ -326,7 +330,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
                 className="w-full py-4 bg-[#8CC63F] text-[#002D56] font-bold rounded-xl hover:bg-white transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg text-sm"
               >
                 <Send className="w-4 h-4 text-[#002D56]" />
-                <span>이 사양으로 전문 엔지니어링 제안서 신청</span>
+                <span>이 사양으로 시뮬레이션 문의 (데모)</span>
               </button>
             </div>
           </div>
@@ -343,7 +347,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
             실제 산업 현장 구축 레퍼런스
           </h2>
           <p className="text-slate-600 text-sm mt-1">
-            전 세계 1GW 이상의 현장에서 검증된 블룸 에너지의 상시 가동 레퍼런스를 확인하세요.
+            전 세계 1GW 이상의 현장에서 검증된 블룸 에너지의 상시 가동 레퍼런스를 확인하세요. (출처: Bloom Energy SEC 10-K 및 산업별 솔루션 백서)
           </p>
         </div>
 

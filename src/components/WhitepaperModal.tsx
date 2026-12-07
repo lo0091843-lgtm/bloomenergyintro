@@ -31,7 +31,7 @@ export const WhitepaperModal: React.FC<WhitepaperModalProps> = ({
           const blobContent = `=====================================================
 ${whitepaper.title}
 ${whitepaper.subtitle}
-Bloom Energy Engineering Technical Whitepaper (${whitepaper.year})
+참고 기술 요약 자료 (${whitepaper.year}) · [공식 사이트 아님 / 비공식 데모]
 =====================================================
 
 [ABSTRACT]
@@ -44,8 +44,8 @@ ${whitepaper.keyFindings.map((f, i) => `${i + 1}. ${f}`).join('\n')}
 ${whitepaper.tableOfContents.join('\n')}
 
 =====================================================
-(c) 2026 Bloom Energy Corporation. All rights reserved.
-For inquiries, contact: solution-kr@bloomenergy.com
+안내: 본 문서는 비공식 소개 페이지의 데모 요약본입니다.
+공식 문서 및 원문은 bloomenergy.com 을 참고하시기 바랍니다.
 =====================================================`;
           
           const blob = new Blob([blobContent], { type: 'text/plain;charset=utf-8' });
@@ -81,13 +81,13 @@ For inquiries, contact: solution-kr@bloomenergy.com
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
               {whitepaper.title}
             </h3>
-            <p className="text-sm text-slate-300 mt-1 line-clamp-1">
+            <p className="text-sm text-slate-100 mt-1 line-clamp-1">
               {whitepaper.subtitle}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors ml-4 shrink-0"
+            className="text-slate-100 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors ml-4 shrink-0"
             aria-label="닫기"
           >
             <X className="w-5 h-5" />
@@ -100,14 +100,12 @@ For inquiries, contact: solution-kr@bloomenergy.com
           <div className="flex flex-wrap items-center gap-4 py-2.5 px-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 font-mono">
             <span className="flex items-center gap-1.5 font-sans">
               <FileText className="w-4 h-4 text-[#002D56]" />
-              <strong>{whitepaper.pages}</strong> 페이지
+              <strong>{whitepaper.pages}</strong> 페이지(원문 기준)
             </span>
             <span>·</span>
-            <span>용량 <strong>{whitepaper.fileSize}</strong></span>
+            <span>요약본 <strong>텍스트(.txt) 다운로드</strong></span>
             <span>·</span>
-            <span>포맷 <strong>PDF (디지털 정식 판본)</strong></span>
-            <span>·</span>
-            <span className="text-[#002D56] font-semibold">공식 검증 완료</span>
+            <span className="text-[#002D56] font-semibold">비공식 참고 요약 (공식 사이트 아님)</span>
           </div>
 
           {/* Abstract */}
